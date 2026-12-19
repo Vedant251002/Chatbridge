@@ -34,7 +34,7 @@ export function MessageBubble({ message }: Props) {
           {sources.map((s, i) => (
             <span key={`${s.documentTitle}-${s.ordinal}`}>
               {i > 0 ? ", " : ""}
-              {s.documentTitle}#{s.ordinal} ({Math.round(s.similarity * 100)}%)
+              {s.documentTitle}, part {s.ordinal + 1} ({Math.round(s.similarity * 100)}% match)
             </span>
           ))}
         </div>

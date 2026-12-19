@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import type { ConversationListItem } from "./types";
+import { formatPhone } from "./format-phone";
 
 interface Props {
   items: ConversationListItem[];
@@ -34,7 +35,7 @@ export function ConversationList({ items, loading, activeId }: Props) {
           >
             <div className="top">
               <span className="phone">
-                {item.phone}
+                {formatPhone(item.phone)}
                 {item.aiPaused ? <span className="pause-tag">Manual</span> : null}
               </span>
               <span className="time">{formatTime(item.lastActivityAt)}</span>

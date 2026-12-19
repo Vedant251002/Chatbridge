@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { showToast } from "../toast";
 import { MessageBubble } from "./message-bubble";
 import type { ChatMessage } from "./types";
+import { formatPhone } from "./format-phone";
 
 interface ConversationDetail {
   id: string;
@@ -124,7 +125,7 @@ export function ConversationView({ conversationId, onMutate }: Props) {
     <section className="chat-thread" aria-label="Conversation">
       <header className="chat-thread-header">
         <div>
-          <h2>{conversation?.phone ?? "…"}</h2>
+          <h2>{conversation ? formatPhone(conversation.phone) : "…"}</h2>
           <div className="meta">
             {conversation?.aiPaused
               ? `Manual mode · ${conversation.takenOverBy ?? "agent"}`
