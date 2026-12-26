@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { confirmDialog } from "./confirm-dialog";
 import { showToast, ToastHost } from "./toast";
+import { formatPhone } from "./chat/format-phone";
 
 interface AllowedNumber {
   id: string;
@@ -130,7 +131,7 @@ export function AllowedNumbersManager() {
               {items.map((item) => (
                 <li key={item.id} className="allow-item">
                   <div>
-                    <div className="allow-phone">{item.phone}</div>
+                    <div className="allow-phone">{formatPhone(item.phone)}</div>
                     {item.label && <div className="allow-label">{item.label}</div>}
                   </div>
                   <button

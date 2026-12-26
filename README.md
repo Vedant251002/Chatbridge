@@ -1,8 +1,37 @@
-# WhatsApp AI Platform
+# Chatbridge: WhatsApp AI Assistant with Human Takeover
 
-A production-style WhatsApp AI assistant with **human-in-the-loop takeover**, **RAG-grounded replies**, and a clean Next.js admin UI.
+**Answer customers on WhatsApp in seconds, around the clock, from your own business information, and step in yourself whenever a chat needs a person.**
 
-Inbound messages flow through a Baileys gateway → BullMQ queue → AI use case that retrieves relevant chunks from a pgvector knowledge base, calls Grok, persists everything, and sends the reply. Agents can pause the AI on any conversation and reply manually from the live chat view, with realtime updates over SSE.
+![Live chat with a human takeover](docs/screenshots/04-takeover.png)
+
+## For business owners
+
+Customers ask the same questions on WhatsApp all day: delivery, prices, opening hours, returns. Replying by hand is slow, and replies stop when the shop closes.
+
+Chatbridge connects to a business's WhatsApp number and:
+
+- **Replies instantly** using only the business's own documents, such as FAQs, price lists and policies, so answers stay accurate and on-brand.
+- **Shows where each answer came from**, so the owner can check it.
+- **Lets staff take over any chat with one click.** The bot pauses for that customer and the team replies from the dashboard; one more click hands it back.
+- **Keeps every conversation in one inbox** that the whole team can see live.
+
+**Who it is for:** shops, clinics, salons, coaching centres, real-estate agents and service companies that get many WhatsApp enquiries.
+
+## See it in action
+
+![Opening a chat and taking over from the bot](docs/screenshots/demo.gif)
+
+| Bot answers from the shop's documents | Knowledge base |
+|---|---|
+| ![Bot answer with sources](docs/screenshots/05-bot-answer.png) | ![Knowledge base](docs/screenshots/06-knowledge.png) |
+
+| Inbox | Setup: prompt, WhatsApp link, allowed numbers |
+|---|---|
+| ![Inbox](docs/screenshots/03-conversations.png) | ![Setup](docs/screenshots/02-home.png) |
+
+The screenshots use demo data for a fictional furniture shop (`npm run seed:demo`, see below).
+
+---
 
 ## In Plain English
 
@@ -146,7 +175,7 @@ web/src/
 
 ```bash
 git clone <repo>
-cd whatsapp-ai-platform
+cd chatbridge
 cp .env.example .env
 # Set GROK_API_KEY and OPENAI_API_KEY in .env
 docker compose up --build
@@ -159,6 +188,18 @@ Open `http://localhost:3000` and scan the QR with WhatsApp on your phone:
 > Settings → Linked Devices → Link a Device → Scan QR
 
 The session is persisted to `sessions/`.
+
+### Demo data
+
+To explore the dashboard without linking a phone, load a fictional shop with a knowledge base and a few conversations, one of them taken over by staff:
+
+```bash
+docker compose up -d postgres redis
+DATABASE_URL=postgresql://postgres:postgres@localhost:5436/whatsapp_ai npx prisma migrate deploy
+DATABASE_URL=postgresql://postgres:postgres@localhost:5436/whatsapp_ai npm run seed:demo
+```
+
+Then sign in at `http://localhost:3000` with `demo@chatbridge.app` / `demo1234`. Re-running the seed replaces only the demo account. The demo knowledge chunks have no embeddings; re-index them from the Knowledge page (with an embeddings key) to make them searchable by the bot.
 
 ## API Endpoints
 
@@ -277,4 +318,3 @@ make redis      # Open redis-cli shell
 ## Postman
 
 Import `postman-collection.json`. Set `baseUrl=http://localhost:3000`.
-# Chatbridge
